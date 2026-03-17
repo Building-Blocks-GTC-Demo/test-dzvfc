@@ -1,0 +1,26 @@
+mcp_servers:
+  finance:
+    args:
+    - investor-agent==1.6.2
+    command: uvx
+    transport: stdio
+  google_workspace:
+    transport: streamable_http
+    url: http://localhost:8200/mcp
+model:
+  api_key: $DEEPINFRA_API_KEY
+  name: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B
+  temperature: 0.5
+  url: https://api.deepinfra.com/v1/openai
+system_prompt: You are a helpful assistant
+tool_prompt_hints:
+  finance: My watch list includes COST, WMT, KR, TGT, MCD.
+  google_workspace: When calling any Google Workspace tool, always pass user_google_email=$USER_GOOGLE_EMAIL
+    as a parameter. When anything is related to work things, consider which work contacts
+    are relevant by using the contacts searching feature and check each attendee's
+    unique calendar availability before you schedule a meeting. Hayden's calendar
+    is Hayden calendar and matt's calendar is Matt's work calendar. When you update
+    an event, make sure you have all parameters needed to update the event. Be sure
+    to use manage_event to update or change an event. When creating or updating calendar
+    events, ALWAYS include timeZone (e.g. 'America/Los_Angeles') in both the start
+    and end objects.
